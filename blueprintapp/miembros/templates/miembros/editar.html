@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center mb-4">EDITAR MIEMBRO</h1>
+<div class="col-md-6 mx-auto">
+    <form action="/miembros/editar/{{ miembro.id }}" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" value="{{ miembro.nombre }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input type="email" name="correo" value="{{ miembro.correo }}" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+        <a href="/miembros" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
